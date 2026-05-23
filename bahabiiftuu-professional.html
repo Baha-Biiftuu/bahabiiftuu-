@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Baha Biiftuu – Preserving the heritage and culture of the Oromo people of Hararge, Oromia, Ethiopia."/>
+<title>Baha Biiftuu – Hararge Oromia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════ */
+:root {
+  --ochre:    #C68B3A;
+  --terra:    #8B3A2A;
+  --forest:   #2E5240;
+  --cream:    #F5EFE0;
+  --ink:      #1A1208;
+  --muted:    #7A6A52;
+  --gold:     #D4A942;
+  --light-bg: #FAF6ED;
+  --nav-h:    72px;
+  --ease:     cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--light-bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+
+/* ═══════════════════════════════════════
+   PAGE LOADER
+═══════════════════════════════════════ */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.5s var(--ease), visibility 0.5s;
+}
+#loader.done { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300;
+  color: var(--cream); letter-spacing: 0.08em;
+}
+.loader-logo span { color: var(--gold); }
+.loader-bar {
+  width: 160px; height: 1px;
+  background: rgba(245,239,224,0.12);
+  position: relative; overflow: hidden;
+}
+.loader-bar::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--gold);
+  animation: loaderFill 1.4s var(--ease) forwards;
+}
+@keyframes loaderFill {
+  from { transform: scaleX(0); transform-origin: left; }
+  to   { transform: scaleX(1); transform-origin: left; }
+}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4rem;
+  background: rgba(26,18,8,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(198,139,58,0.2);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.4); }
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.65rem; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.nav-logo span { color: var(--cream); font-weight: 300; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--cream); opacity: 0.7;
+  position: relative; padding-bottom: 2px;
+  transition: opacity 0.2s, color 0.2s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+.nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--gold); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+/* Hamburger */
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 6px; background: none; border: none;
+}
+.nav-hamburger span {
+  display: block; width: 24px; height: 1.5px;
+  background: var(--cream); transition: all 0.3s var(--ease);
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu */
+.nav-mobile {
+  display: none; position: fixed;
+  top: var(--nav-h); left: 0; right: 0;
+  background: rgba(26,18,8,0.98);
+  backdrop-filter: blur(10px);
+  padding: 2rem 2rem 3rem;
+  z-index: 199;
+  flex-direction: column; gap: 1.5rem;
+  border-bottom: 1px solid rgba(198,139,58,0.2);
+  transform: translateY(-10px); opacity: 0;
+  transition: transform 0.3s var(--ease), opacity 0.3s;
+  pointer-events: none;
+}
+.nav-mobile.open {
+  display: flex; transform: translateY(0); opacity: 1; pointer-events: auto;
+}
+.nav-mobile a {
+  font-size: 1.1rem; letter-spacing: 0.08em;
+  color: var(--cream); opacity: 0.8;
+  transition: color 0.2s;
+}
+.nav-mobile a:hover { color: var(--gold); opacity: 1; }
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 4rem 6rem;
+  position: relative; overflow: hidden;
+  background:
+    linear-gradient(160deg, rgba(26,18,8,0.72) 0%, rgba(46,82,64,0.5) 55%, rgba(139,58,42,0.45) 100%),
+    url('https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=1800&q=85') center/cover no-repeat;
+}
+/* diagonal grid overlay */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(198,139,58,0.05) 0, rgba(198,139,58,0.05) 1px, transparent 1px, transparent 48px),
+    repeating-linear-gradient(-45deg, rgba(198,139,58,0.03) 0, rgba(198,139,58,0.03) 1px, transparent 1px, transparent 48px);
+}
+/* bottom vignette */
+.hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+  background: linear-gradient(to top, rgba(26,18,8,0.6), transparent);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-tag {
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: 1rem;
+  opacity: 0; animation: fadeUp 0.9s var(--ease) 0.3s forwards;
+}
+.hero-tag::before {
+  content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 7.5vw, 7rem);
+  font-weight: 300; line-height: 1.06;
+  color: var(--cream); margin-bottom: 1.6rem; max-width: 720px;
+  opacity: 0; animation: fadeUp 0.9s var(--ease) 0.5s forwards;
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-sub {
+  font-size: 1.05rem; font-weight: 300; line-height: 1.75;
+  color: rgba(245,239,224,0.72); max-width: 500px; margin-bottom: 2.8rem;
+  opacity: 0; animation: fadeUp 0.9s var(--ease) 0.7s forwards;
+}
+.hero-actions {
+  display: flex; gap: 1rem; align-items: center;
+  opacity: 0; animation: fadeUp 0.9s var(--ease) 0.9s forwards;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  padding: 1rem 2.4rem;
+  background: var(--gold); color: var(--ink);
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font-weight: 600;
+  transition: background 0.25s, transform 0.2s;
+}
+.btn-primary svg { width: 14px; transition: transform 0.2s; }
+.btn-primary:hover { background: var(--ochre); transform: translateY(-2px); }
+.btn-primary:hover svg { transform: translateX(4px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--cream); opacity: 0.7;
+  border-bottom: 1px solid rgba(245,239,224,0.3);
+  padding-bottom: 2px;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { opacity: 1; border-color: var(--gold); color: var(--gold); }
+.hero-scroll {
+  position: absolute; right: 4rem; bottom: 5rem; z-index: 1;
+  writing-mode: vertical-rl;
+  font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(245,239,224,0.4);
+  display: flex; align-items: center; gap: 0.7rem;
+  animation: pulse 2.5s ease infinite 1.5s;
+}
+.hero-scroll::after {
+  content: ''; display: block;
+  width: 1px; height: 64px; background: rgba(245,239,224,0.2);
+}
+@keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:.9} }
+
+/* ═══════════════════════════════════════
+   STRIP
+═══════════════════════════════════════ */
+.strip {
+  background: var(--forest);
+  display: flex; justify-content: center; gap: 3.5rem;
+  padding: 1.3rem 4rem; flex-wrap: wrap;
+  border-bottom: 1px solid rgba(198,139,58,0.15);
+}
+.strip-item {
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(245,239,224,0.55);
+  display: flex; align-items: center; gap: 0.65rem;
+}
+.strip-item::before { content: '◆'; font-size: 0.38rem; color: var(--gold); }
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════
+   SECTION COMMON
+═══════════════════════════════════════ */
+section { padding: 6rem 4rem; }
+.section-label {
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 0.9rem;
+}
+.section-label::before {
+  content: ''; display: block; width: 28px; height: 1px; background: var(--gold);
+}
+h2.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400; line-height: 1.2; color: var(--ink); margin-bottom: 1.5rem;
+}
+
+/* ═══════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════ */
+#about { background: var(--light-bg); }
+.about {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: center; max-width: 1200px; margin: 0 auto;
+}
+.about-text p {
+  font-size: 0.98rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.2rem;
+}
+.about-text p.lead {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; color: var(--ink); font-weight: 300; line-height: 1.65;
+}
+.about-cta {
+  margin-top: 1rem;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--terra); font-weight: 600;
+  border-bottom: 1px solid var(--terra); padding-bottom: 2px;
+  transition: gap 0.2s, color 0.2s;
+}
+.about-cta:hover { gap: 1rem; color: var(--ochre); border-color: var(--ochre); }
+.about-img-wrap { position: relative; }
+.about-img-wrap img {
+  width: 100%; height: 500px; object-fit: cover;
+}
+.about-img-wrap::before {
+  content: '';
+  position: absolute; top: -18px; left: -18px; right: 18px; bottom: 18px;
+  border: 2px solid var(--gold); z-index: -1;
+}
+.about-badge {
+  position: absolute; bottom: -1.8rem; left: -1.8rem;
+  background: var(--terra); color: var(--cream);
+  padding: 1.5rem 2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 300; line-height: 1.4;
+}
+.about-badge strong { display: block; font-size: 2.2rem; font-weight: 600; color: var(--gold); }
+
+/* ═══════════════════════════════════════
+   STATS
+═══════════════════════════════════════ */
+.stats-section {
+  background: var(--ink); padding: 4rem 4rem;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  max-width: 1000px; margin: 0 auto;
+  gap: 1px; background: rgba(198,139,58,0.1);
+}
+.stat-item {
+  padding: 2.5rem 2rem; text-align: center;
+  background: rgba(255,255,255,0.02);
+}
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 300;
+  color: var(--gold); line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-label {
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(245,239,224,0.45);
+}
+
+/* ═══════════════════════════════════════
+   FEATURES
+═══════════════════════════════════════ */
+.features-section { background: var(--ink); padding: 6rem 4rem; }
+.features-section .section-label { color: var(--gold); }
+.features-section h2.section-title { color: var(--cream); }
+.features-header { max-width: 1200px; margin: 0 auto 3rem; }
+.features-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  max-width: 1200px; margin: 0 auto;
+  background: rgba(198,139,58,0.08);
+}
+.feature-card {
+  background: rgba(255,255,255,0.025);
+  padding: 2.8rem 2.2rem;
+  border: 1px solid rgba(198,139,58,0.1);
+  transition: background 0.3s, border-color 0.3s;
+  position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.feature-card:hover { background: rgba(198,139,58,0.06); border-color: rgba(198,139,58,0.25); }
+.feature-card:hover::before { transform: scaleX(1); }
+.feature-icon { font-size: 2.2rem; margin-bottom: 1.4rem; }
+.feature-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 400; color: var(--cream); margin-bottom: 0.8rem;
+}
+.feature-card p { font-size: 0.9rem; line-height: 1.8; color: rgba(245,239,224,0.5); }
+
+/* ═══════════════════════════════════════
+   ARTICLES
+═══════════════════════════════════════ */
+#articles { padding: 6rem 4rem; background: var(--light-bg); }
+.articles-section { max-width: 1200px; margin: 0 auto; }
+.articles-grid {
+  display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; margin-top: 3rem;
+}
+.article-main {
+  background: #fff; overflow: hidden;
+  box-shadow: 0 8px 48px rgba(26,18,8,0.1);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.article-main:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 60px rgba(26,18,8,0.15);
+}
+.article-main-img {
+  width: 100%; height: 320px; object-fit: cover;
+  transition: transform 0.5s var(--ease);
+  overflow: hidden;
+}
+.article-main-img-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--forest) 0%, var(--terra) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem; transition: transform 0.5s var(--ease);
+}
+.article-main:hover .article-main-img-inner { transform: scale(1.04); }
+.article-body { padding: 2.5rem; }
+.article-cat {
+  font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--terra); font-weight: 600; margin-bottom: 0.5rem;
+}
+.article-date {
+  font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.8rem;
+}
+.article-body h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.85rem; font-weight: 400; line-height: 1.25;
+  color: var(--ink); margin-bottom: 1rem;
+}
+.article-body p { font-size: 0.92rem; line-height: 1.85; color: var(--muted); margin-bottom: 1.4rem; }
+.read-more {
+  font-size: 0.73rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--terra); font-weight: 600;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  transition: gap 0.2s, color 0.2s;
+}
+.read-more:hover { gap: 0.9rem; color: var(--ochre); }
+.articles-side { display: flex; flex-direction: column; gap: 1.2rem; }
+.article-card {
+  background: #fff; padding: 1.6rem 1.8rem;
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  box-shadow: 0 2px 20px rgba(26,18,8,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-left: 3px solid transparent;
+}
+.article-card:hover {
+  transform: translateX(5px);
+  border-left-color: var(--gold);
+  box-shadow: 0 4px 28px rgba(26,18,8,0.1);
+}
+.article-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 300; color: var(--gold);
+  line-height: 1; flex-shrink: 0; min-width: 2rem;
+}
+.article-card-text h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 400;
+  color: var(--ink); margin-bottom: 0.35rem; line-height: 1.35;
+}
+.article-card-text p { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+
+/* ═══════════════════════════════════════
+   QUOTE BANNER
+═══════════════════════════════════════ */
+.quote-section {
+  background: var(--terra); padding: 5rem 4rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.quote-section::before {
+  content: '"';
+  position: absolute; top: -2rem; left: 2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18rem; font-weight: 700; color: rgba(255,255,255,0.04);
+  line-height: 1; pointer-events: none;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  font-weight: 300; font-style: italic;
+  color: var(--cream); line-height: 1.5;
+  max-width: 820px; margin: 0 auto 1.5rem;
+  position: relative; z-index: 1;
+}
+.quote-attr {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(245,239,224,0.5);
+}
+
+/* ═══════════════════════════════════════
+   ODAA BULTUM
+═══════════════════════════════════════ */
+.odaa-section {
+  background: var(--forest);
+  padding: 7rem 4rem;
+  position: relative; overflow: hidden;
+}
+.odaa-section::after {
+  content: 'ODAA';
+  position: absolute; right: -4rem; top: 50%; transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22rem; font-weight: 700;
+  color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none;
+}
+.odaa-inner {
+  max-width: 840px; margin: 0 auto; text-align: center; position: relative; z-index: 1;
+}
+.odaa-inner .section-label { justify-content: center; }
+.odaa-inner .section-label::before { display: none; }
+.odaa-inner h2.section-title { color: var(--cream); }
+.odaa-inner p {
+  font-size: 1rem; line-height: 1.95; color: rgba(245,239,224,0.62); margin-bottom: 1rem;
+}
+.odaa-inner p.highlight {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; color: var(--cream); font-weight: 300; line-height: 1.7;
+  margin-bottom: 2rem;
+}
+.directions {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+  background: rgba(198,139,58,0.18); margin: 2.5rem auto;
+  max-width: 580px;
+}
+.direction-item {
+  padding: 1.4rem 1.6rem; text-align: left;
+  background: rgba(255,255,255,0.03);
+  transition: background 0.25s;
+}
+.direction-item:hover { background: rgba(198,139,58,0.06); }
+.dir {
+  font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.4rem;
+}
+.landmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; color: var(--cream);
+}
+
+/* ═══════════════════════════════════════
+   GALLERY
+═══════════════════════════════════════ */
+.gallery-section { padding: 6rem 4rem; background: var(--cream); }
+.gallery-header { max-width: 1200px; margin: 0 auto 2.5rem; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 220px 220px;
+  gap: 10px;
+  max-width: 1200px; margin: 0 auto;
+}
+.gallery-cell {
+  overflow: hidden; position: relative; cursor: pointer;
+}
+.gallery-cell:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery-cell img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.55s var(--ease);
+}
+.gallery-cell:hover img { transform: scale(1.07); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,18,8,0.7) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.3s;
+  display: flex; align-items: flex-end; padding: 1.2rem;
+}
+.gallery-cell:hover .gallery-overlay { opacity: 1; }
+.gallery-label {
+  font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--cream);
+}
+
+/* Placeholder cells (no real image) */
+.gallery-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.6rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: rgba(255,255,255,0.65);
+}
+.gallery-placeholder .icon { font-size: 2.5rem; }
+
+/* ═══════════════════════════════════════
+   NEWSLETTER
+═══════════════════════════════════════ */
+.newsletter-section {
+  background: var(--ink); padding: 5.5rem 4rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.newsletter-section::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg, rgba(198,139,58,0.04) 0, rgba(198,139,58,0.04) 1px, transparent 1px, transparent 80px
+  );
+}
+.newsletter-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 300;
+  color: var(--cream); margin-bottom: 0.8rem; position: relative;
+}
+.newsletter-section p {
+  color: rgba(245,239,224,0.55); font-size: 0.95rem;
+  margin-bottom: 2.5rem; position: relative;
+}
+.newsletter-form {
+  display: flex; max-width: 460px; margin: 0 auto;
+  box-shadow: 0 0 0 1px rgba(198,139,58,0.3);
+  position: relative;
+}
+.newsletter-form input {
+  flex: 1; padding: 1rem 1.4rem;
+  border: none; outline: none;
+  background: rgba(255,255,255,0.06);
+  color: var(--cream); font-family: 'Jost', sans-serif; font-size: 0.9rem;
+}
+.newsletter-form input::placeholder { color: rgba(245,239,224,0.35); }
+.newsletter-form button {
+  padding: 1rem 1.8rem;
+  background: var(--gold); color: var(--ink);
+  border: none; cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.73rem; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 600; white-space: nowrap;
+  transition: background 0.2s;
+}
+.newsletter-form button:hover { background: var(--ochre); }
+.newsletter-note {
+  font-size: 0.72rem; color: rgba(245,239,224,0.3);
+  margin-top: 1.2rem; position: relative;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer { background: #110d06; padding: 5rem 4rem 2.5rem; }
+.footer-grid {
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr;
+  gap: 3rem; max-width: 1200px; margin: 0 auto 3.5rem;
+}
+.footer-brand .nav-logo { display: block; margin-bottom: 1.2rem; font-size: 1.8rem; }
+.footer-brand p {
+  font-size: 0.88rem; line-height: 1.8;
+  color: rgba(245,239,224,0.38); max-width: 300px; margin-bottom: 1.5rem;
+}
+.footer-social { display: flex; gap: 0.8rem; }
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(198,139,58,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(245,239,224,0.5); font-size: 0.75rem;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.social-btn:hover {
+  border-color: var(--gold); color: var(--gold);
+  background: rgba(198,139,58,0.06);
+}
+.footer-col h4 {
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.4rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.7rem; }
+.footer-col ul li a {
+  font-size: 0.88rem; color: rgba(245,239,224,0.45);
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--cream); }
+.footer-divider {
+  width: 100%; max-width: 1200px; margin: 0 auto 1.5rem;
+  height: 1px; background: rgba(255,255,255,0.05);
+}
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+}
+.footer-bottom p { font-size: 0.72rem; color: rgba(245,239,224,0.25); }
+.footer-flag { font-size: 1.3rem; }
+
+/* ═══════════════════════════════════════
+   BACK TO TOP
+═══════════════════════════════════════ */
+#back-top {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 150;
+  width: 44px; height: 44px;
+  background: var(--gold); color: var(--ink);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s, background 0.2s;
+  pointer-events: none;
+}
+#back-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+#back-top:hover { background: var(--ochre); }
+#back-top svg { width: 18px; }
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .articles-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  section { padding: 4.5rem 1.5rem; }
+  .hero { padding: 0 1.5rem 5rem; }
+  .about { grid-template-columns: 1fr; }
+  .about-img-wrap { order: -1; }
+  .about-img-wrap img { height: 340px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .articles-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .directions { grid-template-columns: 1fr; }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 180px 180px 180px;
+  }
+  .gallery-cell:first-child { grid-column: span 2; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .strip { gap: 1.2rem; padding: 1rem 1.5rem; }
+  .hero-scroll { display: none; }
+  .footer-bottom { flex-direction: column; gap: 0.6rem; text-align: center; }
+  .newsletter-section, .odaa-section { padding: 4rem 1.5rem; }
+  .quote-section { padding: 4rem 1.5rem; }
+  .stats-section { padding: 3rem 1.5rem; }
+}
+@media (max-width: 500px) {
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .gallery-cell:first-child { grid-column: span 1; }
+  .gallery-cell { height: 200px; }
+  .newsletter-form { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── PAGE LOADER ── -->
+<div id="loader">
+  <div class="loader-logo">Baha <span>Biiftuu</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- ── BACK TO TOP ── -->
+<button id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ── NAV ── -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#">Baha <span>Biiftuu</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#articles">Articles</a></li>
+    <li><a href="#odaa">Odaa Bultum</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<nav class="nav-mobile" id="mobile-menu">
+  <a href="#about"   onclick="closeMobile()">About</a>
+  <a href="#articles" onclick="closeMobile()">Articles</a>
+  <a href="#odaa"    onclick="closeMobile()">Odaa Bultum</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Hararge Oromia Region · Ethiopia 🇪🇹</div>
+    <h1>Preserving the <em>Heritage</em><br/>of Our People</h1>
+    <p class="hero-sub">
+      Baha Biiftuu is a cultural platform dedicated to the history, traditions, and stories of the Oromo people of the Hararge region.
+    </p>
+    <div class="hero-actions">
+      <a href="#articles" class="btn-primary">
+        Explore Our Stories
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#about" class="btn-ghost">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ── TOPIC STRIP ── -->
+<div class="strip">
+  <div class="strip-item">Oromo Culture</div>
+  <div class="strip-item">Hararge History</div>
+  <div class="strip-item">Odaa Traditions</div>
+  <div class="strip-item">Afaan Oromoo</div>
+  <div class="strip-item">Gadaa System</div>
+  <div class="strip-item">Ethiopia 🇪🇹</div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about">
+    <div class="about-text">
+      <div class="section-label reveal">About Us</div>
+      <h2 class="section-title reveal reveal-delay-1">A Voice for the Hararge Oromo Community</h2>
+      <p class="lead reveal reveal-delay-2">Baha Biiftuu is one of the foremost platforms celebrating and documenting the rich cultural heritage of the Oromo people of the Hararge region in Oromia, Ethiopia.</p>
+      <p class="reveal reveal-delay-3">We believe every community deserves a space where its history, language, and traditions are honored and shared. Through storytelling, research, and community voices, we bring the stories of our people to life.</p>
+      <p class="reveal reveal-delay-4">From the sacred Odaa trees that have witnessed centuries of Oromo democracy, to the breathtaking landscapes of West and East Hararge — our mission is to preserve and celebrate what makes our culture extraordinary.</p>
+      <a href="#articles" class="about-cta reveal reveal-delay-4">Read Our Stories →</a>
+    </div>
+    <div class="about-img-wrap reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800&q=80" alt="Ethiopian landscape and culture" />
+      <div class="about-badge">
+        <strong>2023</strong>
+        Founded to serve<br/>our community
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number">5</div>
+      <div class="stat-label">Sacred Odaa Trees</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Hararge Zones</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-number">40+</div>
+      <div class="stat-label">Oromia Woredas</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Stories to Tell</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="features-section">
+  <div class="features-header">
+    <div class="section-label reveal">What We Cover</div>
+    <h2 class="section-title reveal reveal-delay-1">Rooted in Culture,<br/>Open to the World</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">🌳</div>
+      <h3>Sacred Odaa Trees</h3>
+      <p>The Odaa trees are the heart of Oromo democratic governance (Gadaa). We document their history, significance, and the communities that gather beneath them.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">📜</div>
+      <h3>Hararge History</h3>
+      <p>From ancient settlements to modern times, we chronicle the history of the Hararge region — its heroes, its struggles, and its triumphs.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">🗣️</div>
+      <h3>Afaan Oromoo</h3>
+      <p>Language is the soul of a people. We publish content in Afaan Oromoo to preserve and promote the beauty of the Oromo language for future generations.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">🎭</div>
+      <h3>Traditions & Customs</h3>
+      <p>We document the rich tapestry of Oromo customs, ceremonies, music, and oral traditions that have been passed down through generations.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">🌍</div>
+      <h3>Community Stories</h3>
+      <p>Real stories from real people — farmers, elders, youth, and leaders — sharing their experiences and visions for their community's future.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-icon">📸</div>
+      <h3>Visual Archive</h3>
+      <p>Photography and visual documentation of the landscapes, people, and cultural artifacts of the Hararge Oromia region.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── ARTICLES ── -->
+<section id="articles">
+  <div class="articles-section">
+    <div class="section-label reveal">Latest Articles</div>
+    <h2 class="section-title reveal reveal-delay-1">Stories from Our Region</h2>
+    <div class="articles-grid">
+      <div class="article-main reveal reveal-delay-1">
+        <div class="article-main-img">
+          <div class="article-main-img-inner">🌳</div>
+        </div>
+        <div class="article-body">
+          <div class="article-cat">History · Odaa</div>
+          <div class="article-date">April 23, 2024</div>
+          <h3>Seenaa Odaa Bultum: The Sacred Tree of West Hararge</h3>
+          <p>Among the five sacred Odaa trees across the Oromia Region, Odaa Bultum stands as one of the most revered — located in West Hararge Zone, in Odaa Bultum Woreda, just 4km from the town of Kaarra Qurquraa.</p>
+          <p>Surrounded by Gaara Bultum to the north, Haroo Carcariin to the west, Dandeen to the east, and Gooro Cirriitiin to the south, this tree is a living monument to Oromo democratic traditions and cultural memory.</p>
+          <a href="#odaa" class="read-more">Read Full Story →</a>
+        </div>
+      </div>
+      <div class="articles-side">
+        <div class="article-card reveal reveal-delay-1">
+          <div class="article-card-num">01</div>
+          <div class="article-card-text">
+            <div class="article-date">Dec 5, 2025</div>
+            <h4>Community Update: Hararge Region News</h4>
+            <p>The latest developments and stories from the Hararge Oromia community.</p>
+          </div>
+        </div>
+        <div class="article-card reveal reveal-delay-2">
+          <div class="article-card-num">02</div>
+          <div class="article-card-text">
+            <div class="article-date">Coming Soon</div>
+            <h4>The Gadaa System: Democracy Rooted in Oromo Culture</h4>
+            <p>An in-depth exploration of the ancient Oromo system of governance.</p>
+          </div>
+        </div>
+        <div class="article-card reveal reveal-delay-3">
+          <div class="article-card-num">03</div>
+          <div class="article-card-text">
+            <div class="article-date">Coming Soon</div>
+            <h4>Landscapes of Hararge: A Visual Journey</h4>
+            <p>Through the highlands, valleys, and sacred sites of West and East Hararge.</p>
+          </div>
+        </div>
+        <div class="article-card reveal reveal-delay-4">
+          <div class="article-card-num">04</div>
+          <div class="article-card-text">
+            <div class="article-date">Coming Soon</div>
+            <h4>Afaan Oromoo Literature & Oral Poetry</h4>
+            <p>Celebrating the richness of Oromo literary and poetic tradition.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUOTE ── -->
+<div class="quote-section">
+  <p class="quote-text reveal">"The tree that does not bend with the wind will be broken by the wind."</p>
+  <p class="quote-attr reveal reveal-delay-1">— Oromo Proverb</p>
+</div>
+
+<!-- ── ODAA BULTUM ── -->
+<section class="odaa-section" id="odaa">
+  <div class="odaa-inner">
+    <div class="section-label reveal">Featured Heritage</div>
+    <h2 class="section-title reveal reveal-delay-1">Odaa Bultum</h2>
+    <p class="highlight reveal reveal-delay-2">One of five sacred Odaa (sycamore) trees across the Oromia Region — a living symbol of Oromo democracy, community, and spiritual life.</p>
+    <p class="reveal reveal-delay-2">Located in West Hararge Zone, in Odaa Bultum Woreda, approximately 4km from the town of Kaarra Qurquraa. This ancient tree has served as a gathering place for Oromo communities for centuries.</p>
+    <div class="directions reveal reveal-delay-3">
+      <div class="direction-item">
+        <div class="dir">⬆ North</div>
+        <div class="landmark">Gaara Bultum</div>
+      </div>
+      <div class="direction-item">
+        <div class="dir">⬅ West</div>
+        <div class="landmark">Haroo Carcariin</div>
+      </div>
+      <div class="direction-item">
+        <div class="dir">➡ East</div>
+        <div class="landmark">Dandeen</div>
+      </div>
+      <div class="direction-item">
+        <div class="dir">⬇ South</div>
+        <div class="landmark">Gooro Cirriitiin</div>
+      </div>
+    </div>
+    <p class="reveal reveal-delay-3">The naming of Odaa Bultum holds deep cultural and historical significance for the Oromo people of Hararge, reflecting the enduring connection between the land, its people, and their identity across generations.</p>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <div class="section-label reveal">Gallery</div>
+    <h2 class="section-title reveal reveal-delay-1">Hararge Through Our Eyes</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-cell reveal">
+      <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=900&q=80" alt="Ethiopian highlands"/>
+      <div class="gallery-overlay"><span class="gallery-label">Ethiopian Highlands</span></div>
+    </div>
+    <div class="gallery-cell reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1509660933844-6910e12765a0?w=600&q=80" alt="Sacred tree"/>
+      <div class="gallery-overlay"><span class="gallery-label">Sacred Odaa</span></div>
+    </div>
+    <div class="gallery-cell reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=80" alt="Oromo culture"/>
+      <div class="gallery-overlay"><span class="gallery-label">Oromo Heritage</span></div>
+    </div>
+    <div class="gallery-cell reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80" alt="Hararge landscape"/>
+      <div class="gallery-overlay"><span class="gallery-label">Hararge Landscape</span></div>
+    </div>
+    <div class="gallery-cell reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80" alt="African sunset"/>
+      <div class="gallery-overlay"><span class="gallery-label">Oromia Sunset</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section class="newsletter-section" id="contact">
+  <h2 class="reveal">Stay Connected with Baha Biiftuu</h2>
+  <p class="reveal reveal-delay-1">Subscribe to receive the latest stories, history, and cultural updates from Hararge Oromia.</p>
+  <div class="newsletter-form reveal reveal-delay-2">
+    <input type="email" placeholder="Your email address" aria-label="Email address"/>
+    <button type="button">Subscribe</button>
+  </div>
+  <p class="newsletter-note reveal reveal-delay-3">No spam. Only stories worth reading.</p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#">Baha <span>Biiftuu</span></a>
+      <p>A cultural platform dedicated to the history, heritage, and stories of the Oromo people of the Hararge region, Oromia, Ethiopia.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Instagram">IG</a>
+        <a href="#" class="social-btn" aria-label="Tumblr">TB</a>
+        <a href="https://bahabiiftuu.wordpress.com" class="social-btn" aria-label="Blog" target="_blank">WP</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#odaa">Odaa Bultum</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Topics</h4>
+      <ul>
+        <li><a href="#">Oromo History</a></li>
+        <li><a href="#">Afaan Oromoo</a></li>
+        <li><a href="#">Gadaa System</a></li>
+        <li><a href="#">Hararge Region</a></li>
+        <li><a href="#">Odaa Trees</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <p>© 2024 Baha Biiftuu · Hararge Oromia, Ethiopia</p>
+    <div class="footer-flag">🇪🇹</div>
+    <p>Built with pride for our community</p>
+  </div>
+</footer>
+
+<script>
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 1500);
+});
+
+/* ── HAMBURGER ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+
+/* ── NAV SCROLL EFFECTS ── */
+const nav = document.getElementById('main-nav');
+const backTop = document.getElementById('back-top');
+const sections = document.querySelectorAll('section[id], div.stats-section');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+
+  // Nav shadow
+  nav.classList.toggle('scrolled', y > 60);
+
+  // Back to top
+  backTop.classList.toggle('visible', y > 500);
+
+  // Active nav link
+  let current = '';
+  sections.forEach(sec => {
+    if (y >= sec.offsetTop - 120) current = sec.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+/* ── NEWSLETTER ── */
+document.querySelector('.newsletter-form button').addEventListener('click', function() {
+  const input = this.previousElementSibling;
+  if (input.value && input.value.includes('@')) {
+    this.textContent = 'Subscribed ✓';
+    this.style.background = 'var(--forest)';
+    this.style.color = 'var(--cream)';
+    input.value = '';
+    input.placeholder = 'Thank you!';
+  } else {
+    input.style.boxShadow = '0 0 0 2px var(--terra)';
+    setTimeout(() => input.style.boxShadow = '', 1500);
+  }
+});
+</script>
+</body>
+</html>
